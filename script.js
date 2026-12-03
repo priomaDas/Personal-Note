@@ -106,3 +106,77 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+// ========================================
+// DARK MODE TOGGLE
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const themeButton = document.getElementById("theme-toggle");
+
+    if (!themeButton) return;
+
+    let currentTheme = document.body.classList.contains("dark-theme")
+        ? "dark"
+        : "light";
+
+    function updateButton() {
+
+        themeButton.textContent =
+            currentTheme === "dark"
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+    }
+
+    updateButton();
+
+    themeButton.addEventListener("click", async function () {
+
+        const newTheme =
+            currentTheme === "light" ? "dark" : "light";
+
+        const formData = new FormData();
+
+        formData.append("theme", newTheme);
+
+        themeButton.disabled = true;
+
+        try {
+
+            const response = await fetch("api/update_theme.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error("Theme update failed");
+            }
+
+            document.body.classList.remove(
+                "light-theme",
+                "dark-theme"
+            );
+
+            document.body.classList.add(newTheme + "-theme");
+
+            currentTheme = newTheme;
+
+            updateButton();
+
+        } catch (error) {
+
+            alert("Unable to change theme. Please try again.");
+
+        } finally {
+
+            themeButton.disabled = false;
+
+        }
+
+    });
+
+});
+
