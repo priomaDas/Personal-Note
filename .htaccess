@@ -1,1 +1,6 @@
-Require all denied
+
+# Custom 404 Error Page
+ErrorDocument 404 /personal_notes/404.php
+
+# Disable directory listing
+Options -Indexes
