@@ -1,0 +1,1469 @@
+
+/* =========================================
+   PERSONAL NOTES MANAGEMENT SYSTEM
+   Signup + Login + Dashboard + CRUD
+   Lavender Glassmorphism Theme
+========================================= */
+
+
+/* =========================================
+   1. RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. BODY
+========================================= */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ede9fe,
+        #f5eaff,
+        #e0e7ff
+    );
+    min-height: 100vh;
+    color: #333;
+    padding: 30px 15px;
+}
+
+
+/* =========================================
+   3. MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+
+/* =========================================
+   4. FORM BOX
+========================================= */
+
+.form-box {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(109, 40, 217, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+
+/* =========================================
+   5. HEADINGS
+========================================= */
+
+.form-box h1,
+.form-box h2 {
+    text-align: center;
+    color: #6d28d9;
+    margin-bottom: 15px;
+}
+
+.form-box h1 {
+    font-size: 28px;
+}
+
+.form-box h2 {
+    font-size: 24px;
+}
+
+
+/* =========================================
+   6. SUBTITLE
+========================================= */
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   7. FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.form-box label {
+    display: block;
+    margin-bottom: 8px;
+    color: #4b3b70;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   8. INPUT FIELDS
+========================================= */
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+
+/* =========================================
+   9. BUTTONS
+========================================= */
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #7c3aed
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(124,58,237,0.25);
+}
+
+
+/* =========================================
+   10. FORM BUTTON
+========================================= */
+
+.form-box form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   11. LINKS
+========================================= */
+
+a {
+    color: #7c3aed;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #5b21b6;
+}
+
+
+/* =========================================
+   12. ERROR AND SUCCESS
+========================================= */
+
+.error,
+.error-message {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.success,
+.success-message {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   13. SIGNUP AND LOGIN
+========================================= */
+
+.signup-btn,
+.login-btn {
+    width: 100%;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   14. OLD DASHBOARD BOX
+========================================= */
+
+.dashboard-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.dashboard-box > p {
+    margin: 12px 0;
+    color: #666;
+}
+
+.dashboard-box hr {
+    border: none;
+    border-top: 1px solid #e5ddf7;
+    margin: 25px 0;
+}
+
+
+/* =========================================
+   15. DASHBOARD ADD NOTE BUTTON
+========================================= */
+
+.add-note-btn {
+    display: inline-block;
+    margin: 15px 0;
+}
+
+
+/* =========================================
+   16. NOTE MANAGEMENT
+========================================= */
+
+.note-card {
+    background: rgba(255,255,255,0.95);
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border-left: 5px solid #8b5cf6;
+    box-shadow: 0 5px 18px rgba(109,40,217,0.08);
+    text-align: left;
+    transition: 0.3s;
+    overflow-wrap: anywhere;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(109,40,217,0.14);
+}
+
+
+/* =========================================
+   17. NOTE TITLE
+========================================= */
+
+.note-card h3 {
+    color: #6d28d9;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   18. NOTE CONTENT
+========================================= */
+
+.note-card p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   19. NOTE DATE
+========================================= */
+
+.note-card small {
+    color: #999;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   20. NOTE ACTION BUTTONS
+========================================= */
+
+.note-card a button {
+    background: #8b5cf6;
+    color: white;
+    padding: 9px 18px;
+    margin-right: 8px;
+}
+
+
+/* =========================================
+   21. DELETE BUTTON
+========================================= */
+
+.note-card form {
+    display: inline-block;
+}
+
+.note-card form button {
+    background: #ef4444;
+    color: white;
+    padding: 9px 18px;
+}
+
+.note-card form button:hover {
+    background: #dc2626;
+}
+
+
+/* =========================================
+   22. ADD AND EDIT NOTE PAGE
+========================================= */
+
+.container > h2 {
+    text-align: center;
+    color: #6d28d9;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   23. ADD / EDIT FORM SPACING
+========================================= */
+
+.container form label {
+    display: block;
+    color: #4b3b70;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.container form input,
+.container form textarea {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   24. EMPTY NOTES MESSAGE
+========================================= */
+
+.dashboard-box > p {
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   25. HORIZONTAL LINE
+========================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid #e5ddf7;
+}
+
+
+/* =========================================
+   26. NEW DASHBOARD UI
+========================================= */
+
+.dashboard-page {
+    background: #f8f6ff;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #302744;
+    padding: 0;
+}
+
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   27. DASHBOARD NAVBAR
+========================================= */
+
+.dashboard-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(80, 50, 120, 0.06);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #7952b3;
+    text-decoration: none;
+}
+
+.brand-icon {
+    color: #a879dc;
+    margin-right: 7px;
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #f1eaff;
+    color: #7952b3;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #7952b3;
+    color: white;
+}
+
+
+/* =========================================
+   28. MAIN DASHBOARD
+========================================= */
+
+.dashboard-main {
+    max-width: 1150px;
+    width: 90%;
+    margin: 40px auto;
+}
+
+
+/* =========================================
+   29. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+    background: linear-gradient(
+        120deg,
+        #e9ddff,
+        #f9e9f5
+    );
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.welcome-label {
+    color: #9168c4;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    margin: 12px 0;
+    color: #493268;
+}
+
+.welcome-description {
+    color: #75678a;
+    line-height: 1.6;
+}
+
+.user-email {
+    color: #7952b3;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   30. STATISTICS SECTION
+========================================= */
+
+.stats-section {
+    margin-bottom: 35px;
+}
+
+.stats-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 210px;
+    box-shadow: 0 4px 15px rgba(80, 50, 120, 0.06);
+}
+
+.stats-icon {
+    background: #f1eaff;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.stats-card p {
+    margin: 0;
+    color: #8a8196;
+    font-size: 13px;
+}
+
+.stats-card h2 {
+    margin: 7px 0 0;
+    font-size: 28px;
+    color: #7952b3;
+}
+
+
+/* =========================================
+   31. NOTES SECTION HEADING
+========================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin-bottom: 7px;
+    color: #493268;
+}
+
+.section-heading p {
+    color: #8a8196;
+    margin-top: 0;
+}
+
+
+/* =========================================
+   32. NEW ADD NOTE BUTTON
+========================================= */
+
+.add-note-btn {
+    display: inline-block;
+    background: #8b5fc7;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.add-note-btn:hover {
+    background: #7045ac;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   33. NOTES GRID
+========================================= */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================================
+   34. NEW NOTE CARD
+========================================= */
+
+.note-card {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    border: 1px solid #eee6fa;
+    box-shadow: 0 4px 15px rgba(80, 50, 120, 0.05);
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(80, 50, 120, 0.10);
+}
+
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.note-icon {
+    background: #f5efff;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.note-date {
+    color: #a29aaf;
+    font-size: 11px;
+}
+
+.note-card h3 {
+    color: #604185;
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.note-content {
+    color: #777080;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+
+/* =========================================
+   35. NOTE ACTIONS
+========================================= */
+
+.note-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-top: 1px solid #f0ebf5;
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+.note-actions form {
+    margin: 0;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #f1eaff;
+    color: #7952b3;
+}
+
+.edit-btn:hover {
+    background: #e5d7ff;
+    color: #5b21b6;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #df5555;
+}
+
+.delete-btn:hover {
+    background: #ffe0e0;
+    color: #dc2626;
+}
+
+
+/* =========================================
+   36. EMPTY STATE
+========================================= */
+
+.empty-state {
+    background: white;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(80, 50, 120, 0.05);
+}
+
+.empty-icon {
+    font-size: 50px;
+}
+
+.empty-state h3 {
+    color: #604185;
+    margin: 15px 0;
+}
+
+.empty-state p {
+    color: #8a8196;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   37. DASHBOARD ERROR MESSAGE
+========================================= */
+
+.error-message {
+    background: #fff0f0;
+    color: #c03939;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   38. DASHBOARD FOOTER
+========================================= */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 25px;
+    color: #9990a5;
+    font-size: 12px;
+}
+
+.dashboard-footer p {
+    margin: 7px 0;
+}
+
+
+/* =========================================
+   39. OLD RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+
+    .form-box {
+        padding: 22px 18px;
+    }
+
+    .form-box h1 {
+        font-size: 24px;
+    }
+
+    .form-box h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-box {
+        max-width: 100%;
+    }
+
+    .note-card {
+        padding: 16px;
+    }
+
+    .note-card h3 {
+        font-size: 18px;
+    }
+
+    .note-card p {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    .note-card a button,
+    .note-card form button {
+        padding: 8px 12px;
+        margin-top: 5px;
+    }
+}
+
+
+/* =========================================
+   40. NEW DASHBOARD RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+    .dashboard-main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .dashboard-navbar {
+        padding: 15px 4%;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .welcome-section {
+        padding: 25px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-card {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+
+/* =========================================
+   41. EXTRA SMALL SCREEN
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    .form-box {
+        padding: 18px 14px;
+    }
+
+    .note-card {
+        padding: 13px;
+    }
+
+    .note-card a button,
+    .note-card form button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .dashboard-navbar {
+        padding: 12px 3%;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .logout-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
+    }
+
+    .note-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   42. CATEGORY DROPDOWN
+========================================= */
+
+.add-note-box select {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 10px 0 22px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    color: #555;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+.add-note-box select:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 5px rgba(139, 92, 246, 0.2);
+}
+
+
+/* =================================
+   43. SEARCH AND CATEGORY FILTER
+================================= */
+
+.search-filter-box {
+    margin: 25px 0;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-filter-box form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.search-filter-box input,
+.search-filter-box select {
+    padding: 13px 15px;
+    border: 1px solid #e5e0ed;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-filter-box input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.search-filter-box select {
+    min-width: 170px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.search-filter-box input:focus,
+.search-filter-box select:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 5px rgba(139, 92, 246, 0.15);
+}
+
+
+/* Search Button */
+
+.search-btn {
+    padding: 13px 18px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.search-btn:hover {
+    background: #7c3aed;
+}
+
+
+/* Reset Button */
+
+.reset-btn {
+    padding: 13px 18px;
+    background: #f3f0f8;
+    color: #555;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.reset-btn:hover {
+    background: #e9e2f5;
+}
+
+
+/* Search Result */
+
+.search-result-info {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* Note Category */
+
+.note-category {
+    display: inline-block;
+    padding: 5px 12px;
+    margin: 8px 0;
+    background: #f1eaff;
+    color: #7c3aed;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+/* Search Responsive */
+
+@media (max-width: 600px) {
+
+    .search-filter-box form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-filter-box input,
+    .search-filter-box select,
+    .search-btn,
+    .reset-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+
+/* ==================================
+   44. PAGINATION DESIGN
+================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.page-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    padding: 10px 14px;
+    background: #f3e8ff;
+    color: #7c3aed;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.page-btn:hover {
+    background: #ddd6fe;
+    transform: translateY(-2px);
+}
+
+.page-btn.active {
+    background: #8b5cf6;
+    color: #ffffff;
+}
+
+.pagination-info {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+
+/* Pagination Responsive */
+
+@media (max-width: 600px) {
+
+    .pagination {
+        gap: 6px;
+    }
+
+    .page-btn {
+        min-width: 34px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   45. FETCH AJAX DELETE
+========================================= */
+
+/* Ajax Delete Button */
+
+.delete-note-btn {
+    background: #fff0f0;
+    color: #df5555;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Delete Hover */
+
+.delete-note-btn:hover {
+    background: #ffe0e0;
+    color: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Loading State */
+
+.delete-note-btn:disabled {
+    background: #e5e1eb;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Keyboard Focus */
+
+.delete-note-btn:focus-visible {
+    outline: 3px solid rgba(139, 92, 246, 0.35);
+    outline-offset: 3px;
+}
+
+/* Note Deleting Animation */
+
+.note-card {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Optional deleting class */
+
+.note-card.is-deleting {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+}
+
+/* Ajax Responsive */
+
+@media screen and (max-width: 600px) {
+
+    .delete-note-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* Dashboard Navbar Actions */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-btn,
+.password-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #7c3aed;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.profile-btn:hover,
+.password-btn:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+@media (max-width: 650px) {
+
+    .dashboard-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .profile-btn,
+    .password-btn,
+    .logout-btn {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+}
+
+
+/* ========================================
+   DARK MODE TOGGLE BUTTON
+======================================== */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.theme-toggle {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #8b5cf6;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark-theme {
+    background: #171525 !important;
+    color: #f5f3ff !important;
+}
+
+.dark-theme .dashboard-navbar,
+.dark-theme .stats-card,
+.dark-theme .note-card,
+.dark-theme .search-filter-box,
+.dark-theme .empty-state {
+    background: #252238 !important;
+    color: #f5f3ff !important;
+    border-color: #39334f;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme p,
+.dark-theme .note-content,
+.dark-theme .note-date,
+.dark-theme .welcome-description,
+.dark-theme .user-email {
+    color: #f5f3ff;
+}
+
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+    background: #302b45;
+    color: white;
+    border: 1px solid #65558a;
+}
+
+.dark-theme input::placeholder {
+    color: #c4b5fd;
+}
+
+.dark-theme .dashboard-footer {
+    color: #c4b5fd;
+}
+
+.dark-theme .pagination-info {
+    color: #ddd6fe;
+}
+
+
+/* ========================================
+   RESPONSIVE NAVBAR
+======================================== */
+
+@media (max-width: 650px) {
+
+    .dashboard-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .theme-toggle,
+    .profile-btn,
+    .password-btn,
+    .logout-btn {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+}
+
+/* ========================================
+   FILE ATTACHMENT SECTION
+======================================== */
+
+.attachment-section {
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(237, 228, 255, 0.45);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 16px;
+}
+
+.attachment-section h4 {
+    color: #7541b5;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.attachment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attachment-form input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #a78bfa;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    color: #555;
+    box-sizing: border-box;
+}
+
+.upload-btn {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a78bfa, #ec4899);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139,92,246,0.25);
+}
+
+.attachment-form small {
+    color: #777;
+    font-size: 12px;
+}
+
+.attachment-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.attachment-link {
+    display: block;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 9px;
+    color: #7541b5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.attachment-link:hover {
+    background: #e9d5ff;
+}
+
+
+/* DARK MODE ATTACHMENT */
+
+.dark-theme .attachment-section {
+    background: #302b45;
+    border-color: #65558a;
+}
+
+.dark-theme .attachment-section h4,
+.dark-theme .attachment-form small {
+    color: #e9d5ff;
+}
+
+.dark-theme .attachment-form input[type="file"] {
+    background: #252238;
+    color: white;
+}
+
+.dark-theme .attachment-link {
+    background: #403653;
+    color: #e9d5ff;
+}
+
+/* CSV Export Button */
+
+.dashboard-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.export-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.export-btn:hover {
+    background: #4338ca;
+    color: white;
+}
+
+.attachment-form {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.attachment-form input {
+    max-width: 100%;
+    margin: 10px 0;
+}
