@@ -60,7 +60,7 @@ class Note {
 
 
         // Filter by category
-        if ($category_id !== "") {
+        if ($category_id !== "" && $category_id !== null) {
 
             $sql .= " AND notes.category_id = :category_id";
 
@@ -164,6 +164,127 @@ class Note {
         ]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC) !== false;
+    }
+
+
+    // 8. GET PAGINATED NOTES
+    public function getPaginatedNotes(
+        $user_id,
+        $search = "",
+        $category_id = null,
+        $limit = 10,
+        $offset = 0
+    ) {
+
+        $sql = "SELECT notes.*, categories.category_name
+                FROM notes
+
+                LEFT JOIN categories
+                ON notes.category_id = categories.id
+                AND categories.user_id = notes.user_id
+
+                WHERE notes.user_id = :user_id";
+
+        $params = [
+            ':user_id' => $user_id
+        ];
+
+
+        // Search by title or content
+        if ($search !== "") {
+
+            $sql .= " AND (
+                        notes.title LIKE :search_title
+                        OR notes.content LIKE :search_content
+                      )";
+
+            $params[':search_title'] = "%" . $search . "%";
+
+            $params[':search_content'] = "%" . $search . "%";
+        }
+
+
+        // Category filter
+        if ($category_id !== null && $category_id !== "") {
+
+            $sql .= " AND notes.category_id = :category_id";
+
+            $params[':category_id'] = $category_id;
+        }
+
+
+        // Latest notes first
+        $sql .= " ORDER BY notes.created_at DESC
+                  LIMIT :limit OFFSET :offset";
+
+
+        $stmt = $this->conn->prepare($sql);
+
+
+        // Bind search and category parameters
+        foreach ($params as $key => $value) {
+
+            $stmt->bindValue($key, $value);
+
+        }
+
+
+        // Bind LIMIT and OFFSET as integers
+        $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
+
+        $stmt->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
+
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    // 9. COUNT TOTAL NOTES
+    public function countPaginatedNotes(
+        $user_id,
+        $search = "",
+        $category_id = null
+    ) {
+
+        $sql = "SELECT COUNT(*)
+                FROM notes
+                WHERE user_id = :user_id";
+
+        $params = [
+            ':user_id' => $user_id
+        ];
+
+
+        // Search by title or content
+        if ($search !== "") {
+
+            $sql .= " AND (
+                        title LIKE :search_title
+                        OR content LIKE :search_content
+                      )";
+
+            $params[':search_title'] = "%" . $search . "%";
+
+            $params[':search_content'] = "%" . $search . "%";
+        }
+
+
+        // Category filter
+        if ($category_id !== null && $category_id !== "") {
+
+            $sql .= " AND category_id = :category_id";
+
+            $params[':category_id'] = $category_id;
+        }
+
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->execute($params);
+
+        return (int)$stmt->fetchColumn();
     }
 
 }
