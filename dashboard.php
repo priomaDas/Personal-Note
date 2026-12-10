@@ -1,4 +1,3 @@
-
 <?php
 
 // ========================================
@@ -246,8 +245,6 @@ $baseUrl = '?' . http_build_query($queryParams);
         <div class="navbar-actions">
 
 
-            <!-- DARK MODE TOGGLE -->
-
             <button
                 type="button"
                 id="theme-toggle"
@@ -259,8 +256,6 @@ $baseUrl = '?' . http_build_query($queryParams);
             </button>
 
 
-            <!-- PROFILE -->
-
             <a href="profile.php" class="profile-btn">
 
                 ♡ My Profile
@@ -268,16 +263,12 @@ $baseUrl = '?' . http_build_query($queryParams);
             </a>
 
 
-            <!-- CHANGE PASSWORD -->
-
             <a href="change_password.php" class="password-btn">
 
                 🔒 Change Password
 
             </a>
 
-
-            <!-- LOGOUT -->
 
             <a href="logout.php" class="logout-btn">
 
@@ -342,6 +333,57 @@ $baseUrl = '?' . http_build_query($queryParams);
 
 
         <!-- ================================= -->
+        <!-- AI ASSISTANT SECTION -->
+        <!-- ================================= -->
+
+        <section class="ai-assistant-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>✦ Personal Notes AI Assistant</h2>
+
+                    <p>Your intelligent notes companion.</p>
+
+                </div>
+
+                <a
+                    href="http://127.0.0.1:8000/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="profile-btn"
+                >
+
+                    Open Full Chat ↗
+
+                </a>
+
+            </div>
+
+
+            <div style="
+                width: 100%;
+                height: 600px;
+                border-radius: 18px;
+                overflow: hidden;
+                border: 1px solid #e5d8f5;
+                background: white;
+            ">
+
+                <iframe
+                    src="http://127.0.0.1:8000/"
+                    title="Personal Notes AI Assistant"
+                    style="width:100%; height:100%; border:none;"
+                    loading="lazy"
+                ></iframe>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
         <!-- STATISTICS -->
         <!-- ================================= -->
 
@@ -375,8 +417,6 @@ $baseUrl = '?' . http_build_query($queryParams);
         <section class="notes-section">
 
 
-            <!-- SECTION HEADING -->
-
             <div class="section-heading">
 
                 <div>
@@ -388,12 +428,8 @@ $baseUrl = '?' . http_build_query($queryParams);
                 </div>
 
 
-                <!-- DASHBOARD ACTIONS -->
-
                 <div class="dashboard-actions">
 
-
-                    <!-- CSV EXPORT BUTTON -->
 
                     <a
                         href="export_notes.php"
@@ -404,8 +440,6 @@ $baseUrl = '?' . http_build_query($queryParams);
 
                     </a>
 
-
-                    <!-- CREATE NEW NOTE BUTTON -->
 
                     <a
                         href="add_note.php"
@@ -421,9 +455,7 @@ $baseUrl = '?' . http_build_query($queryParams);
             </div>
 
 
-            <!-- ================================= -->
             <!-- SEARCH AND CATEGORY FILTER -->
-            <!-- ================================= -->
 
             <div class="search-filter-box">
 
@@ -482,9 +514,7 @@ $baseUrl = '?' . http_build_query($queryParams);
             </div>
 
 
-            <!-- ================================= -->
             <!-- SEARCH RESULT INFORMATION -->
-            <!-- ================================= -->
 
             <?php if ($search !== '' || $category_id !== ''): ?>
 
@@ -518,9 +548,7 @@ $baseUrl = '?' . http_build_query($queryParams);
             <?php endif; ?>
 
 
-            <!-- ================================= -->
             <!-- NOTES DISPLAY -->
-            <!-- ================================= -->
 
             <?php if (!empty($notes)): ?>
 
@@ -533,8 +561,6 @@ $baseUrl = '?' . http_build_query($queryParams);
                             id="note-<?= (int)$row['id']; ?>"
                         >
 
-
-                            <!-- NOTE HEADER -->
 
                             <div class="note-card-header">
 
@@ -554,16 +580,12 @@ $baseUrl = '?' . http_build_query($queryParams);
                             </div>
 
 
-                            <!-- NOTE TITLE -->
-
                             <h3>
 
                                 <?= htmlspecialchars($row['title']); ?>
 
                             </h3>
 
-
-                            <!-- CATEGORY -->
 
                             <p class="note-category">
 
@@ -576,8 +598,6 @@ $baseUrl = '?' . http_build_query($queryParams);
                             </p>
 
 
-                            <!-- NOTE CONTENT -->
-
                             <p class="note-content">
 
                                 <?= nl2br(
@@ -587,14 +607,10 @@ $baseUrl = '?' . http_build_query($queryParams);
                             </p>
 
 
-                            <!-- ================================= -->
                             <!-- NOTE ACTIONS -->
-                            <!-- ================================= -->
 
                             <div class="note-actions">
 
-
-                                <!-- EDIT BUTTON -->
 
                                 <a
                                     href="edit_note.php?id=<?= (int)$row['id']; ?>"
@@ -605,8 +621,6 @@ $baseUrl = '?' . http_build_query($queryParams);
 
                                 </a>
 
-
-                                <!-- AJAX DELETE BUTTON -->
 
                                 <button
                                     type="button"
@@ -622,9 +636,7 @@ $baseUrl = '?' . http_build_query($queryParams);
                             </div>
 
 
-                            <!-- ================================= -->
                             <!-- FILE UPLOAD FORM -->
-                            <!-- ================================= -->
 
                             <div class="attachment-section">
 
@@ -643,16 +655,12 @@ $baseUrl = '?' . http_build_query($queryParams);
                                 >
 
 
-                                    <!-- NOTE ID -->
-
                                     <input
                                         type="hidden"
                                         name="note_id"
                                         value="<?= (int)$row['id']; ?>"
                                     >
 
-
-                                    <!-- FILE INPUT -->
 
                                     <input
                                         type="file"
@@ -661,8 +669,6 @@ $baseUrl = '?' . http_build_query($queryParams);
                                         required
                                     >
 
-
-                                    <!-- UPLOAD BUTTON -->
 
                                     <button
                                         type="submit"
@@ -684,9 +690,7 @@ $baseUrl = '?' . http_build_query($queryParams);
                                 </form>
 
 
-                                <!-- ================================= -->
                                 <!-- ATTACHMENT LIST -->
-                                <!-- ================================= -->
 
                                 <?php if (!empty($attachmentsByNote[$row['id']])): ?>
 
@@ -734,16 +738,12 @@ $baseUrl = '?' . http_build_query($queryParams);
                 </div>
 
 
-                <!-- ================================= -->
                 <!-- PAGINATION -->
-                <!-- ================================= -->
 
                 <?php if ($total_pages > 1): ?>
 
                     <div class="pagination" id="pagination">
 
-
-                        <!-- PREVIOUS BUTTON -->
 
                         <?php if ($page > 1): ?>
 
@@ -759,8 +759,6 @@ $baseUrl = '?' . http_build_query($queryParams);
                         <?php endif; ?>
 
 
-                        <!-- PAGE NUMBERS -->
-
                         <?php for ($i = 1; $i <= $total_pages; $i++): ?>
 
                             <a
@@ -774,8 +772,6 @@ $baseUrl = '?' . http_build_query($queryParams);
 
                         <?php endfor; ?>
 
-
-                        <!-- NEXT BUTTON -->
 
                         <?php if ($page < $total_pages): ?>
 
@@ -792,8 +788,6 @@ $baseUrl = '?' . http_build_query($queryParams);
 
                     </div>
 
-
-                    <!-- PAGINATION INFORMATION -->
 
                     <p class="pagination-info" id="pagination-info">
 
@@ -819,9 +813,7 @@ $baseUrl = '?' . http_build_query($queryParams);
             <?php else: ?>
 
 
-                <!-- ================================= -->
                 <!-- EMPTY STATE -->
-                <!-- ================================= -->
 
                 <div class="empty-state" id="empty-state">
 
@@ -885,9 +877,7 @@ $baseUrl = '?' . http_build_query($queryParams);
     </main>
 
 
-    <!-- ================================= -->
     <!-- FOOTER -->
-    <!-- ================================= -->
 
     <footer class="dashboard-footer">
 
@@ -910,9 +900,7 @@ $baseUrl = '?' . http_build_query($queryParams);
 </div>
 
 
-<!-- ================================= -->
 <!-- JAVASCRIPT -->
-<!-- ================================= -->
 
 <script src="script.js"></script>
 
