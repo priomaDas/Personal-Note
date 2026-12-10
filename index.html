@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Notes AI Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee7ff, #fce7f3, #e5e7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 850px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            border: 1px solid white;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(120, 90, 160, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 22px;
+            background: linear-gradient(135deg, #a78bfa, #ec9acb);
+            color: white;
+        }
+
+        .chat-header h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .chat-header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 13px 17px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #a78bfa, #d8a1ed);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background: white;
+            color: #514568;
+            border: 1px solid #eee5fa;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input-area {
+            padding: 18px;
+            display: flex;
+            gap: 10px;
+            background: rgba(255,255,255,0.6);
+            border-top: 1px solid #eee5fa;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #dfd2f5;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        #messageInput:focus {
+            border-color: #a78bfa;
+        }
+
+        #sendButton {
+            border: none;
+            padding: 0 24px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #9675e8, #df91c2);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 600px) {
+            .chat-container {
+                height: 90vh;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>✦ Personal Notes AI</h2>
+        <p>Your intelligent notes companion</p>
+        <span class="status">● AI Assistant</span>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message ai-message">
+            Hello! 💜 I'm your Personal Notes AI Assistant.
+            <br><br>
+            You can ask me about your notes and categories.
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Ask something about your notes..."
+        >
+
+        <button id="sendButton" onclick="sendMessage()">
+            Send ➤
+        </button>
+    </div>
+
+</div>
+
+<script>
+    const chatBox = document.getElementById("chatBox");
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+
+    function addMessage(message, type) {
+        const messageDiv = document.createElement("div");
+
+        messageDiv.className = "message " + type;
+        messageDiv.textContent = message;
+
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+        addMessage(message, "user-message");
+
+        messageInput.value = "";
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending...";
+
+        try {
+
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Something went wrong.");
+            }
+
+            addMessage(data.reply, "ai-message");
+
+        } catch (error) {
+
+            addMessage("Error: " + error.message, "ai-message");
+
+        } finally {
+
+            sendButton.disabled = false;
+            sendButton.textContent = "Send ➤";
+            messageInput.focus();
+
+        }
+    }
+
+    messageInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>
